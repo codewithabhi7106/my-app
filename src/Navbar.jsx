@@ -15,9 +15,11 @@ const [open , setopen ] = useState(false)
            </button>
             <h1>Mahavir</h1>
          </div>
-         <div>
-         <HiShoppingCart className="text-6xl  "/>
-         <span className="text-gray-700 fixed top-6 right-12"> {count}</span>
+         <div className="relative">
+         <Link to="/cart" >
+           <HiShoppingCart className="text-6xl  "/>
+         </Link>
+         <span className="text-gray-700 absolute top-2 right-5"> {count}</span>
          </div>
          {
           open && <div className="absolute top-0 left-0 rounded-lg bg-gray-500 text-amber-500 text-xl font-bold p-4"> 

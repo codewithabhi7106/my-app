@@ -7,10 +7,14 @@ import Productlist from "./Productlist";
 import ProductDetail from "./ProductDetail";
 import NotfoundPage from "./NotfoundPage";
 import Loading from "./Loading";
+import CartDetail from "./CartDetail";
 
 
 function App() {
-  const [cart , setcart] = useState({});
+  let cartString = localStorage.getItem("my-cart"); 
+  let cartdata = JSON.parse(cartString)|| {};
+  
+  const [cart , setcart] = useState(cartdata);
   function handleAddCart(productid , count){
     let oldcount = cart[productid] || 0;
     const newcart = {...cart, [productid]: oldcount + count};
@@ -20,12 +24,13 @@ function App() {
   }
   const totalCount = Object.keys(cart).reduce((previes , current)=> {return previes + cart[current]}, 0); 
   return (
-    <div className="bg-gray-500 h-screen flex flex-col justify-between overflow-scroll">
+    <div className="bg-amber-400 h-screen flex flex-col justify-between overflow-scroll">
       <Navbar count={totalCount}/>
       <div className="grow overflow-scroll">
        <Routes>
          <Route path="/" element={<Productlist/>} />
          <Route path="/detail/:sku" element={<ProductDetail onAddCart={handleAddCart}/>} />
+         <Route path="/cart" element={<CartDetail cart={cart}/>} />
          <Route path="*" element={<NotfoundPage />} />
        </Routes>
        </div>

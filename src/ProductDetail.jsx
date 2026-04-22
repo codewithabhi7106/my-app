@@ -37,12 +37,21 @@ export default function ProjectDetail({onAddCart}){
                 <p className="text-3xl">{product.category}</p>
                 <p className="text-xl">${product.price}</p>
                 <p className="text-2xl ">{product.description}</p>
-                <div className="m-4">
+                <div className="flex flex-col md:flex-row gap-2 md:items-center items-start">
+                    
+                  <div>
+                    <button className="p-4 text-2xl"
+                    onClick={()=>{
+                      if(count>1){
+                      setcount(count-1)}}}>-</button>
                     <input type="number" 
                     value={count}
-                     className="border border-gray-700 w-14 m-2 p-4 rounded-md px-2 text-xl" min={1}
-
-                      onChange={(e)=>{setcount(( parseInt(e.target.value)))}}/>
+                     className="border border-black w-14 m-2 p-4 rounded-md px-2 text-xl" min={1}
+                     onChange={(e)=>{setcount(parseInt(e.target.value))}}/>
+                    <button className="p-4 text-2xl"
+                    onClick={()=>{setcount(count+1)}}>+</button>
+                  </div>
+                  
                     <button className="bg-amber-500 hover:bg-amber-700  font-bold text-xl py-4 px-8 rounded"
                         onClick={()=>{
                          onAddCart(id,count) ;
